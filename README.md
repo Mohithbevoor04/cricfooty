@@ -38,3 +38,16 @@ View your app in AI Studio: https://ai.studio/apps/373a370f-4e8f-47b3-af34-fa74a
    `docker run --rm -p 8080:80 sportq-dashboard`
 3. Open:
    `http://localhost:8080`
+
+## CI / CD (GitHub Actions)
+
+This repository includes two GitHub Actions workflows:
+
+- `ci.yml` — runs on push and pull requests to `main`; it installs dependencies, runs `npm run lint`, `npm run test`, and `npm run build`.
+- `cd.yml` — runs on push to `main`; it builds the Docker image and pushes it to GitHub Container Registry at `ghcr.io/${{ github.repository_owner }}/sportq-dashboard:latest`. To publish, set the repository secret `GEMINI_API_KEY` (and ensure `GITHUB_TOKEN` has package write permissions, which is handled by the workflow permissions).
+
+To enable publishing:
+
+1. Go to your repository Settings → Secrets → Actions and add `GEMINI_API_KEY` with your API key.
+2. Push to the `main` branch and the `cd.yml` workflow will build and push the image to GHCR.
+
